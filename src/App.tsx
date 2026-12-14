@@ -10,59 +10,99 @@ import {
   Workflow,
   MessagesSquare,
   ShoppingBag,
-  Check,
-  PanelsTopLeft,
-  Lightbulb,
   Store,
+  Globe2,
+  PenTool,
+  Database,
 } from "lucide-react";
+import SocialSellLanding from "./SocialSellLanding";
 
 const services = [
   {
-    icon: BrainCircuit,
+    icon: Globe2,
     number: "01",
-    title: "AI-powered solutions",
-    text: "We develop AI-driven products that automate repetitive tasks, improve decision-making and deliver better customer experiences.",
-    detail: "From knowledge assistants to customer-facing AI, we shape the right solution around your data, team and customer journey.",
+    title: "Website Design & Development",
+    serviceValue: "Website Development",
+    headline: "Your Business Deserves a Better Digital Presence.",
+    text: "We design and build modern, responsive websites that help businesses showcase their services, reach more customers and grow their online presence.",
+    items: ["Business websites", "E-commerce websites", "Landing pages", "Website redesign", "Responsive mobile-friendly websites"],
+    cta: "Explore Website Solutions",
+  },
+  {
+    icon: PenTool,
+    number: "02",
+    title: "Content Creation",
+    serviceValue: "Content Creation",
+    headline: "Create Content That Gets Your Business Noticed.",
+    text: "We help businesses create engaging digital content using creative thinking and AI-powered tools. From social media posts to promotional videos, we help brands communicate better and stay visible online.",
+    items: ["Social media creatives", "Promotional videos", "AI-generated videos", "Product visuals", "Marketing content"],
+    cta: "Explore Content Solutions",
   },
   {
     icon: Workflow,
-    number: "02",
-    title: "Intelligent automation",
-    text: "We simplify business workflows by reducing manual processes and connecting everyday operations through automation.",
-    detail: "We map repeatable work, connect the tools you already use and automate handoffs so your team can focus on higher-value work.",
-  },
-  {
-    icon: PanelsTopLeft,
     number: "03",
-    title: "Digital transformation",
-    text: "We modernise traditional processes with scalable digital solutions designed around your operational needs.",
-    detail: "We help plan and deliver practical digital experiences, from modern internal tools to connected customer journeys.",
+    title: "AI-Powered Process Automation",
+    serviceValue: "AI Process Automation",
+    headline: "Spend Less Time on Repetitive Work.",
+    text: "Every business has repetitive tasks that consume valuable time. We help identify those tasks and automate workflows using AI and intelligent technology, allowing your team to focus on more important work.",
+    items: ["Customer enquiry automation", "Document processing", "Reporting automation", "Workflow automation", "Business communication automation", "Custom AI assistants"],
+    cta: "Explore Automation Solutions",
   },
   {
-    icon: Lightbulb,
+    icon: Database,
     number: "04",
-    title: "Product innovation",
-    text: "We turn real-world problems into useful technology products that can grow with businesses.",
-    detail: "We work from early product thinking through prototyping and engineering, keeping real customer needs at the centre.",
+    title: "AI-Powered Data Cataloguing",
+    serviceValue: "AI Data Cataloguing",
+    targetAudience: "For retailers, distributors, manufacturers and teams managing large product catalogues.",
+    headline: "Turn Unorganised Product Data into Structured Information.",
+    text: "Managing product information across spreadsheets, photographs and documents can be time-consuming. We use AI-powered solutions to help businesses organise, classify and structure product information into usable digital catalogues.",
+    items: ["Product data extraction", "Product classification", "Attribute identification", "Image-based product identification", "Structured catalogue creation", "Data standardisation"],
+    cta: "Explore Data Solutions",
   },
 ];
 
-const FORMSPREE_FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID;
+const businessProblems = [
+  "Still managing customer enquiries manually?",
+  "Spending too much time creating product catalogues?",
+  "Managing your business without a proper website?",
+  "Struggling to keep your social media active?",
+  "Repeating the same administrative tasks every day?",
+  "Losing potential customers because enquiries go unanswered?",
+];
 
-function App() {
+const portfolioDemos = [
+  { category: "Website Development", title: "Retail website concept", description: "A demonstration of how a clear, mobile-friendly storefront can present products and guide customer enquiries." },
+  { category: "AI Automation", title: "Enquiry workflow concept", description: "An illustrative workflow showing how incoming questions can be organised for a team to respond." },
+  { category: "Content Creation", title: "Product campaign concept", description: "Sample creative direction for presenting a product across social channels." },
+  { category: "Data Cataloguing", title: "Structured catalogue concept", description: "An illustrative product record with standardised descriptions and attributes." },
+  { category: "AI Products", title: "SocialSell AI product demo", description: "Explore the SocialSell AI product experience and its illustrative retail conversation." },
+];
+
+const configuredFormId = import.meta.env.VITE_FORMSPREE_FORM_ID?.trim() ?? "";
+const FORMSPREE_FORM_ID = /^(your_form_id|\[.+\])$/i.test(configuredFormId) ? "" : configuredFormId;
+
+function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [activeService, setActiveService] = useState<string | null>(null);
-  const [demoPrompt, setDemoPrompt] = useState("Do you have this in sage green?");
-  const [demoReply, setDemoReply] = useState("We do! Here are a few options you might love.");
+  const [demoPrompt, setDemoPrompt] = useState("Hi, do you have this kurti in blue?");
+  const [demoReply, setDemoReply] = useState("Yes! Let me help you find the available blue options.");
   const [heroFocus, setHeroFocus] = useState("AI that works for people");
+  const [selectedService, setSelectedService] = useState(() => new URLSearchParams(window.location.search).get("service") ?? "");
+
+  useEffect(() => {
+    const requestedService = new URLSearchParams(window.location.search).get("service");
+    if (requestedService) setSelectedService(requestedService);
+    if (window.location.hash) {
+      window.setTimeout(() => document.querySelector(window.location.hash)?.scrollIntoView(), 80);
+    }
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
     }), { threshold: 0.12 });
-    document.querySelectorAll(".intro, .solutions-heading, .service-card, .product-layout, .product-capabilities article, .why-heading, .why-grid article, .vision-content, .contact-copy, .form-wrap").forEach((element) => {
+    document.querySelectorAll(".intro, .solutions-heading, .service-card, .product-layout, .product-capabilities article, .why-heading, .why-grid article, .vision-content, .contact-copy, .form-wrap, .portfolio-card, .problem-card").forEach((element) => {
       element.classList.add("reveal");
       observer.observe(element);
     });
@@ -110,23 +150,24 @@ function App() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          {menuOpen ? <X /> : <Menu />}
+          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         <nav
           className={menuOpen ? "nav open" : "nav"}
           aria-label="Main navigation"
         >
+          <a className="nav-link" href="#home" onClick={closeMenu}>Home</a>
             <a className={`nav-link ${activeSection === "about" ? "active" : ""}`} aria-current={activeSection === "about" ? "location" : undefined} href="#about" onClick={closeMenu}>
             About Us
           </a>
           <a className={`nav-link ${activeSection === "solutions" ? "active" : ""}`} aria-current={activeSection === "solutions" ? "location" : undefined} href="#solutions" onClick={closeMenu}>
             Solutions
           </a>
-          <a className={`nav-link ${activeSection === "products" ? "active" : ""}`} aria-current={activeSection === "products" ? "location" : undefined} href="#products" onClick={closeMenu}>
+          <a className={`nav-link nav-product-link ${activeSection === "products" ? "active" : ""}`} aria-current={activeSection === "products" ? "location" : undefined} href="/socialsell-ai" onClick={closeMenu}>
             SocialSell AI
           </a>
           <a className={`nav-cta ${activeSection === "contact" ? "active" : ""}`} aria-current={activeSection === "contact" ? "location" : undefined} href="#contact" onClick={closeMenu}>
-            Let’s talk <ArrowUpRight size={15} />
+            Contact <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </nav>
       </header>
@@ -142,9 +183,7 @@ function App() {
               Businesses with <em>AI.</em>
             </h1>
             <p className="hero-text">
-              We help businesses simplify operations, improve customer
-              experiences and unlock new growth opportunities through practical
-              AI-powered solutions.
+              We help businesses simplify operations, improve customer experiences and unlock new growth opportunities through websites, intelligent automation, creative content and practical AI solutions.
             </p>
             <p className="hero-supporting">
               We combine artificial intelligence, intelligent automation and
@@ -153,10 +192,10 @@ function App() {
             </p>
             <div className="hero-actions">
               <a href="#solutions" className="button button-dark">
-                Explore Our Solutions <ArrowRight size={16} />
+                Explore Our Solutions <ArrowRight size={16} aria-hidden="true" />
               </a>
               <a href="#contact" className="text-link">
-                Get in Touch <ArrowDown size={14} />
+                Let’s Talk <ArrowDown size={14} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -165,17 +204,17 @@ function App() {
             <div className="art-orbit orbit-two" />
             <div className="art-orbit orbit-three" />
             <div className="art-core">
-              <Sparkles size={34} strokeWidth={1.15} />
+              <Sparkles size={34} strokeWidth={1.15} aria-hidden="true" />
               <span>{heroFocus}</span>
             </div>
             <div className="art-node node-a">
-              <BrainCircuit size={17} />
+              <BrainCircuit size={17} aria-hidden="true" />
             </div>
             <div className="art-node node-b">
-              <Workflow size={16} />
+              <Workflow size={16} aria-hidden="true" />
             </div>
             <div className="art-node node-c">
-              <MessagesSquare size={16} />
+              <MessagesSquare size={16} aria-hidden="true" />
             </div>
             <div className="hero-focuses" aria-label="Choose a focus">
               {["AI that works for people", "Smarter workflows", "Better conversations"].map((focus) => <button className={heroFocus === focus ? "active" : ""} key={focus} onClick={() => setHeroFocus(focus)} aria-pressed={heroFocus === focus}>{focus}</button>)}
@@ -197,26 +236,16 @@ function App() {
           </div>
           <div className="intro-content">
             <h2>
-              Turning Ideas into <em>Intelligent Solutions.</em>
+              Technology with Purpose. <em>Innovation with Impact.</em>
             </h2>
             <div className="intro-copy">
-              <p>
-                Stark & Sage AI Solutions is an emerging technology company
-                focused on building practical, scalable and intelligent
-                solutions for modern businesses.
-              </p>
-              <p>
-                We believe technology should make business simpler, faster and
-                more efficient. We apply artificial intelligence, automation and
-                data-driven innovation to everyday business challenges.
-              </p>
-              <p>
-                From streamlining workflows to transforming customer
-                interactions, we help businesses move forward with confidence.
-              </p>
-              <p className="philosophy-line">
-                Technology with purpose. Innovation with impact.
-              </p>
+              <p>Stark & Sage AI Solutions is focused on making technology more practical and accessible for businesses.</p>
+              <p>We combine website development, creative content, artificial intelligence and intelligent automation to help businesses solve everyday challenges and discover new opportunities.</p>
+              <p>Our approach is simple: understand the problem, build the right solution and create meaningful impact.</p>
+              <div className="team-intro-card">
+                <div className="team-photo-placeholder" aria-hidden="true">S&amp;S</div>
+                <div><span>THE PEOPLE BEHIND THE WORK</span><p>Founder introductions and team portraits</p></div>
+              </div>
             </div>
           </div>
         </section>
@@ -240,16 +269,18 @@ function App() {
               </p>
             </div>
             <div className="service-list">
-              {services.map(({ icon: Icon, number, title, text, detail }) => (
-                <article className={`service-card ${activeService === number ? "expanded" : ""}`} key={number}>
+              {services.map(({ icon: Icon, number, title, serviceValue, headline, text, items, targetAudience, cta }) => (
+                <article className="service-card" key={number}>
                   <span className="service-number">{number}</span>
                   <div className="service-icon">
-                    <Icon size={21} strokeWidth={1.5} />
+                    <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
                   </div>
                   <h3>{title}</h3>
+                  <h4>{headline}</h4>
                   <p>{text}</p>
-                  {activeService === number && <p className="service-detail">{detail}</p>}
-                  <button className="service-expand" aria-label={`${activeService === number ? "Hide details for" : "Learn more about"} ${title}`} aria-expanded={activeService === number} onClick={() => setActiveService(activeService === number ? null : number)}><ArrowUpRight size={18} /></button>
+                  {targetAudience && <p className="service-target">{targetAudience}</p>}
+                  <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+                  <a className="service-cta" href="#contact" onClick={() => setSelectedService(serviceValue)}>{cta}<ArrowUpRight size={15} aria-hidden="true" /></a>
                 </article>
               ))}
             </div>
@@ -259,7 +290,7 @@ function App() {
                 Continuous innovation, grounded in real-world problems.
               </span>
               <a href="#contact">
-                Start a conversation <ArrowRight size={15} />
+                Tell Us Your Business Challenge <ArrowRight size={15} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -272,23 +303,22 @@ function App() {
           <div className="product-layout">
             <div className="product-copy">
               <div className="product-kicker">
-                <ShoppingBag size={15} /> INTELLIGENT SOCIAL COMMERCE
+                <ShoppingBag size={15} aria-hidden="true" /> OUR FLAGSHIP PRODUCT
               </div>
               <h2>
-                Meet <em>SocialSell AI.</em>
+                Turn Social Media Conversations <em>into Sales.</em>
               </h2>
               <p className="product-lead">
-                From product discovery to intelligent commerce.
+                Your products. Your customers. One smarter way to sell.
               </p>
               <p>
-                SocialSell AI is designed to help traditional retailers bring
-                their product catalogues, customer conversations and commerce
-                operations into one intelligent platform. It helps organise
-                product information, customer enquiries and inventory across
-                Instagram, WhatsApp and offline stores.
+                Selling through Instagram and WhatsApp can mean searching for product details, answering repeat questions and manually noting orders. SocialSell AI is designed to bring product catalogues, customer conversations and order workflows into a more organised experience.
               </p>
-              <a className="button button-outline" href="#contact">
-                Discover SocialSell AI <ArrowUpRight size={16} />
+              <a className="button button-outline" href="/socialsell-ai">
+                Discover SocialSell AI <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a className="text-link product-demo-cta" href="#contact" onClick={() => setSelectedService("SocialSell AI")}>
+                Request a Demo <ArrowRight size={15} aria-hidden="true" />
               </a>
             </div>
             <div className="product-visual">
@@ -300,7 +330,7 @@ function App() {
               <div className="chat-card customer">
                 <div className="avatar avatar-customer">P</div>
                 <div>
-                  <small>PRIYA · CUSTOMER</small>
+                  <small>ILLUSTRATIVE CUSTOMER · BOUTIQUE</small>
                   <p>{demoPrompt}</p>
                 </div>
                 <span className="chat-time">10:42</span>
@@ -309,10 +339,10 @@ function App() {
                 <div className="avatar avatar-assistant">✳</div>
                 <div>
                   <small>SOCIALSELL AI</small>
-                  <p>{demoReply}</p>
+                  <p aria-live="polite">{demoReply}</p>
                   <div className="product-chips">
-                    <button onClick={() => { setDemoPrompt("Show me your latest collection"); setDemoReply("Here are some pieces selected from the latest collection."); }}>View collection ↗</button>
-                    <button onClick={() => { setDemoPrompt("Is my favourite available?"); setDemoReply("The assistant can check catalogue details and guide the next step."); }}>Ask a question</button>
+                    <button onClick={() => { setDemoPrompt("Can you show me the designs?"); setDemoReply("Here are a few options from our illustrative collection. Which would you like to know more about?"); }}>Show designs</button>
+                    <button onClick={() => { setDemoPrompt("I like the second one. What's the price?"); setDemoReply("Here are the product details. Would you like to continue with an order?"); }}>Ask about price</button>
                   </div>
                 </div>
               </div>
@@ -347,16 +377,20 @@ function App() {
             </article>
             <article>
               <span>03</span>
-              <h3>Commerce Management</h3>
+              <h3>Social Commerce Management</h3>
               <p>
-                Bring product information, inventory and order workflows into a
-                more organised digital experience.
+                Bring product information, customer conversations and order workflows into a more organised selling experience across supported social channels.
               </p>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>COD &amp; RTO Protection</h3>
+              <p>Support customer verification and order-risk workflows to help teams make more informed decisions before dispatch.</p>
             </article>
           </div>
           <div className="product-audience">
             <div className="audience-title">
-              <Store size={17} /> MADE FOR INDEPENDENT RETAIL
+              <Store size={17} aria-hidden="true" /> MADE FOR INDEPENDENT RETAIL
             </div>
             <div className="audience-tags">
               <span>Saree & ethnic wear</span>
@@ -365,15 +399,52 @@ function App() {
               <span>Footwear & lifestyle</span>
               <span>Independent retailers</span>
             </div>
-            <a className="text-link link-dark" href="#contact">
-              Discover SocialSell AI <ArrowUpRight size={15} />
+            <a className="text-link link-dark" href="/socialsell-ai">
+              Explore the SocialSell AI page <ArrowUpRight size={15} aria-hidden="true" />
             </a>
+          </div>
+        </section>
+
+        <section className="problems section-wrap" id="business-problems">
+          <div className="section-label"><span>04</span> / EVERYDAY CHALLENGES</div>
+          <div className="problems-heading">
+            <h2>Technology Should Solve <em>Real Business Problems.</em></h2>
+            <p>We help turn these everyday challenges into practical technology solutions.</p>
+          </div>
+          <div className="problem-grid">
+            {businessProblems.map((problem, index) => (
+              <article className="problem-card" key={problem}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <p>{problem}</p>
+              </article>
+            ))}
+          </div>
+          <a className="button button-dark" href="#contact">Tell Us Your Business Challenge <ArrowRight size={16} aria-hidden="true" /></a>
+        </section>
+
+        <section className="portfolio section-wrap" id="portfolio">
+          <div className="section-label"><span>05</span> / PORTFOLIO &amp; DEMONSTRATIONS</div>
+          <div className="portfolio-heading">
+            <h2>Ideas, prototypes and <em>product demonstrations.</em></h2>
+            <p>These illustrative concepts show the kinds of challenges we can explore together. They are demonstrations, not client case studies.</p>
+          </div>
+          <div className="portfolio-grid">
+            {portfolioDemos.map((item) => (
+              <article className="portfolio-card" key={item.category}>
+                <div className="portfolio-art" aria-hidden="true"><span>{item.category.split(" ").map((word) => word[0]).join("").slice(0, 3)}</span><i /></div>
+                <span className="portfolio-category">{item.category}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span className="portfolio-status">ILLUSTRATIVE DEMONSTRATION</span>
+                {item.category === "AI Products" && <a href="/socialsell-ai">Explore SocialSell AI <ArrowUpRight size={14} aria-hidden="true" /></a>}
+              </article>
+            ))}
           </div>
         </section>
 
         <section className="why-us section-wrap" id="why-us">
           <div className="section-label">
-              <span>04</span> / WHY STARK & SAGE
+              <span>06</span> / WHY STARK & SAGE
           </div>
           <div className="why-heading">
             <h2>
@@ -389,32 +460,28 @@ function App() {
               <span>01</span>
               <h3>Problem-first approach</h3>
               <p>
-                We focus on understanding business challenges before building
-                technology solutions.
+                We understand your business before recommending a technology solution.
               </p>
             </article>
             <article>
               <span>02</span>
               <h3>Practical AI</h3>
               <p>
-                AI should deliver useful business outcomes, not just impressive
-                demonstrations.
+                We focus on useful solutions that deliver real business value, not technology for its own sake.
               </p>
             </article>
             <article>
               <span>03</span>
-              <h3>Scalable thinking</h3>
+              <h3>Built Around Your Business</h3>
               <p>
-                We design solutions with future growth and evolving needs in
-                mind.
+                Every business is different. We design solutions around your requirements and operations.
               </p>
             </article>
             <article>
               <span>04</span>
-              <h3>Continuous innovation</h3>
+              <h3>Long-Term Partnership</h3>
               <p>
-                We explore emerging technologies to create better ways of
-                working.
+                We want to help your business grow, improve and adapt as technology evolves.
               </p>
             </article>
           </div>
@@ -423,7 +490,7 @@ function App() {
         <section className="vision" id="vision">
           <div className="vision-inner section-wrap">
             <div className="section-label light-label">
-              <span>05</span> / OUR VISION
+                <span>07</span> / OUR VISION
             </div>
             <div className="vision-content">
               <h2>
@@ -443,38 +510,37 @@ function App() {
           <div className="contact-inner section-wrap">
             <div className="contact-copy">
               <div className="section-label light-label">
-                <span>06</span> / CONTACT US
+                <span>08</span> / CONTACT US
               </div>
               <h2>
                 Let’s build something <em>intelligent together.</em>
               </h2>
               <p>
-                Have a business challenge, an idea or an opportunity to
-                collaborate? We would love to hear from you.
+                Whether you need a website, better content, business automation or an AI-powered solution, let’s understand your requirements and explore how we can help.
               </p>
               <div className="contact-detail">
                 <span>STARK & SAGE AI SOLUTIONS</span>
                 <a href="mailto:info@starkandsage.com">
-                  info@starkandsage.com <ArrowUpRight size={14} />
+                  info@starkandsage.com <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
                 <a href="https://www.starkandsage.com/" target="_blank" rel="noreferrer">
-                  www.starkandsage.com <ArrowUpRight size={14} />
+                  www.starkandsage.com <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
             </div>
             <div className="form-wrap">
-              {FORMSPREE_FORM_ID ? (
                 <form
                   className="contact-form"
-                  action={`https://formspree.io/f/${FORMSPREE_FORM_ID}`}
+                  action={FORMSPREE_FORM_ID ? `https://formspree.io/f/${FORMSPREE_FORM_ID}` : "#contact"}
                   method="POST"
                 >
                   <div className="form-heading">
                     <span>LET’S BUILD SOMETHING INTELLIGENT TOGETHER</span>
                     <span>✳</span>
                   </div>
+                  {!FORMSPREE_FORM_ID && <p className="form-setup-note" role="note">Form submissions are not connected yet. Please email us directly; we’ll enable submission after the Formspree form ID is configured.</p>}
                   <label>
-                    Your name
+                    Full name
                     <input
                       name="name"
                       autoComplete="name"
@@ -483,7 +549,11 @@ function App() {
                     />
                   </label>
                   <label>
-                    Work email
+                    Business name
+                    <input name="business_name" autoComplete="organization" placeholder="Your business name" />
+                  </label>
+                  <label>
+                    Email address
                     <input
                       type="email"
                       name="email"
@@ -493,21 +563,25 @@ function App() {
                     />
                   </label>
                   <label>
-                    What are you thinking about?
-                    <select name="interest" defaultValue="" required>
+                    Phone number (optional)
+                    <input type="tel" name="phone" autoComplete="tel" placeholder="+91" />
+                  </label>
+                  <label>
+                    Service required
+                    <select name="interest" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} required>
                       <option value="" disabled>
-                        Select a topic
+                        Select a service
                       </option>
-                      <option>AI-powered solutions</option>
-                      <option>Intelligent automation</option>
-                      <option>Digital transformation</option>
-                      <option>Product innovation</option>
+                      <option>Website Development</option>
+                      <option>Content Creation</option>
+                      <option>AI Process Automation</option>
+                      <option>AI Data Cataloguing</option>
                       <option>SocialSell AI</option>
-                      <option>Something else</option>
+                      <option>Other / Not Sure Yet</option>
                     </select>
                   </label>
                   <label>
-                    A little more about it
+                    Briefly describe your business challenge
                     <textarea
                       name="message"
                       rows={3}
@@ -515,37 +589,20 @@ function App() {
                       required
                     />
                   </label>
-                  <button className="button button-sage" type="submit">
-                    Start a Conversation <ArrowRight size={16} />
+                  <button className="button button-sage" type="submit" disabled={!FORMSPREE_FORM_ID}>
+                    Submit Enquiry <ArrowRight size={16} aria-hidden="true" />
                   </button>
                   <p className="form-note">
                     We’ll get back to you as soon as we can.
                   </p>
                 </form>
-              ) : (
-                <div className="form-setup" role="status">
-                  <div className="success-icon">
-                    <Check size={22} />
-                  </div>
-                  <h3>Start a conversation.</h3>
-                  <p>
-                    The enquiry form is being connected. In the meantime, email
-                    us directly and we’ll be glad to hear from you.
-                  </p>
-                  <a className="text-link" href="mailto:info@starkandsage.com">
-                    Email Stark & Sage <ArrowRight size={14} />
-                  </a>
-                </div>
-              )}
+                {!FORMSPREE_FORM_ID && <a className="text-link form-email-link" href="mailto:info@starkandsage.com">Email Stark &amp; Sage <ArrowUpRight size={14} aria-hidden="true" /></a>}
             </div>
           </div>
         </section>
       </main>
       <footer className="footer">
         <a className="brand footer-brand" href="#home">
-          <span className="brand-mark">
-            S<span>&</span>S
-          </span>
           <span className="brand-name">
             STARK <i>&</i> SAGE<small>AI SOLUTIONS</small>
           </span>
@@ -556,8 +613,8 @@ function App() {
         <nav className="footer-links" aria-label="Footer navigation">
           <a href="#home">Home</a>
           <a href="#about">About Us</a>
-          <a href="#solutions">Our Solutions</a>
-          <a href="#products">SocialSell AI</a>
+          <a href="#solutions">Solutions</a>
+          <a href="/socialsell-ai">SocialSell AI</a>
           <a href="#contact">Contact Us</a>
         </nav>
         <div className="footer-right">
@@ -567,6 +624,11 @@ function App() {
       </footer>
     </>
   );
+}
+
+function App() {
+  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+  return pathname === "/socialsell-ai" ? <SocialSellLanding /> : <HomePage />;
 }
 
 export default App;
