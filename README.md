@@ -1,16 +1,16 @@
-# Stark & Sage AI Solutions
+# Stark & Sage Solutions website
 
-A responsive Stark & Sage corporate website and dedicated SocialSell AI product landing page, built with React, TypeScript, and Vite.
+Responsive company website and SocialSell AI product page, built with React, TypeScript, and Vite.
 
 ## Pages
 
-- `/` — Stark & Sage company website
-- `/socialsell-ai` — SocialSell AI product landing page
+- `/` — company website
+- `/socialsell-ai` — product landing page
 
-## Run locally
+## Develop locally
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -18,22 +18,16 @@ npm run dev
 
 ```sh
 npm run build
-npm run preview
 ```
 
-## Connect the enquiry form
+Vite writes the deployable site to `dist/`. The project root must contain `package.json`, `src/`, `public/`, and `socialsell-ai/`.
 
-The contact form uses Formspree's standard form endpoint. Until a real Formspree ID is configured, the fields remain visible, submission is disabled, and a direct email option is shown.
+## Form configuration
 
-1. Create a form in your [Formspree dashboard](https://formspree.io/) and set its target email to `info@starkandsage.com`.
-2. Copy the form ID shown in the dashboard's Integration section.
-3. Create `.env.local` in the project root and set `VITE_FORMSPREE_FORM_ID=your_actual_form_id`.
-4. Restart the development server, or add the same variable to your hosting provider's build environment before deploying.
+Set `VITE_FORMSPREE_FORM_ID` in the hosting build environment to the Formspree form ID. It is a public client-side form identifier, not a password. `.env.example` shows the variable name.
 
-Once configured, the form posts the visitor's name, business name, email, phone, service interest and message to Formspree.
+## Hostinger
 
-## Hostinger deployment
+See [DEPLOY_TO_HOSTINGER.md](DEPLOY_TO_HOSTINGER.md) for the GitHub deployment settings.
 
-Run `npm run build` and upload the **contents** of `dist/` to the site's document root (commonly `public_html`). The build includes `dist/socialsell-ai/index.html` for the dedicated product URL and a `.htaccess` file for clean route handling. Configure `VITE_FORMSPREE_FORM_ID` in the build environment before deployment if the enquiry form should submit to Formspree.
-
-Product screens and conversations on `/socialsell-ai` are illustrative front-end demonstrations. They do not connect to Instagram or WhatsApp. Confirm current product integrations and feature availability with the team before making product commitments.
+The SocialSell AI interface and conversations are illustrative and do not connect to Instagram or WhatsApp.
