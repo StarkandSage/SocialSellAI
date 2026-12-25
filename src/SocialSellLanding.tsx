@@ -74,12 +74,27 @@ function SocialSellLanding() {
     if (ogDescription) ogDescription.setAttribute("content", description);
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: 0.12 });
+    document.querySelectorAll(".ss-problem-card, .ss-feature-row, .ss-steps article, .ss-audience-grid article, .ss-value-list p").forEach((element) => {
+      element.classList.add("ss-reveal");
+      observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="ss-page">
       <a className="ss-skip" href="#ss-main">Skip to content</a>
       <header className="header ss-header">
         <a className="brand" href="/" aria-label="Stark and Sage home">
-          <span className="brand-name">STARK <i>&amp;</i> SAGE<small>AI SOLUTIONS</small></span>
+          <span className="brand-name">STARK <i>&amp;</i> SAGE<small>SOLUTIONS</small></span>
         </a>
         <nav className="ss-nav" aria-label="SocialSell navigation">
           <a href="/#about">About Stark &amp; Sage</a>
@@ -169,7 +184,7 @@ function SocialSellLanding() {
         <section className="ss-final-cta"><span className="ss-eyebrow">SOCIALSELL AI BY STARK &amp; SAGE</span><h2>Ready to Make Social Selling <em>Smarter?</em></h2><p>Your customers are already discovering products on social media. Let’s make it easier for them to discover, enquire and buy.</p><div className="ss-actions"><a className="ss-button ss-button-light" href={demoHref}>Request a Demo <ArrowRight size={16} aria-hidden="true" /></a><a className="ss-button ss-button-dark-quiet" href={demoHref}>Talk to Our Team <ArrowUpRight size={15} aria-hidden="true" /></a></div></section>
       </main>
 
-      <footer className="ss-footer"><a className="brand" href="/"><span className="brand-name">STARK <i>&amp;</i> SAGE<small>AI SOLUTIONS</small></span></a><p>SocialSell AI — a smarter way to organise social selling.</p><nav aria-label="SocialSell footer navigation"><a href="/">Stark &amp; Sage home</a><a href="/#solutions">Solutions</a><a href="#capabilities">Capabilities</a><a href="#faq">FAQs</a><a href={demoHref}>Request a Demo</a></nav><span>© 2026 Stark &amp; Sage AI Solutions. All rights reserved.</span></footer>
+      <footer className="ss-footer"><a className="brand" href="/"><span className="brand-name">STARK <i>&amp;</i> SAGE<small>SOLUTIONS</small></span></a><p>SocialSell AI — a smarter way to organise social selling.</p><nav aria-label="SocialSell footer navigation"><a href="/">Stark &amp; Sage home</a><a href="/#solutions">Solutions</a><a href="#capabilities">Capabilities</a><a href="#faq">FAQs</a><a href={demoHref}>Request a Demo</a></nav><span>© 2026 Stark &amp; Sage Solutions. All rights reserved.</span></footer>
     </div>
   );
 }

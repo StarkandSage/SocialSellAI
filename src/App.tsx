@@ -3,6 +3,11 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
+  House,
+  Info,
+  PanelsTopLeft,
+  Mail,
   Menu,
   X,
   Sparkles,
@@ -14,11 +19,14 @@ import {
   Globe2,
   PenTool,
   Database,
+  Camera,
+  ShieldCheck,
 } from "lucide-react";
 import SocialSellLanding from "./SocialSellLanding";
 
 const services = [
   {
+    id: "website-design",
     icon: Globe2,
     number: "01",
     title: "Website Design & Development",
@@ -29,6 +37,7 @@ const services = [
     cta: "Explore Website Solutions",
   },
   {
+    id: "content-creation",
     icon: PenTool,
     number: "02",
     title: "Content Creation",
@@ -39,6 +48,7 @@ const services = [
     cta: "Explore Content Solutions",
   },
   {
+    id: "process-automation",
     icon: Workflow,
     number: "03",
     title: "AI-Powered Process Automation",
@@ -49,6 +59,7 @@ const services = [
     cta: "Explore Automation Solutions",
   },
   {
+    id: "data-cataloguing",
     icon: Database,
     number: "04",
     title: "AI-Powered Data Cataloguing",
@@ -71,11 +82,17 @@ const businessProblems = [
 ];
 
 const portfolioDemos = [
-  { category: "Website Development", title: "Retail website concept", description: "A demonstration of how a clear, mobile-friendly storefront can present products and guide customer enquiries." },
-  { category: "AI Automation", title: "Enquiry workflow concept", description: "An illustrative workflow showing how incoming questions can be organised for a team to respond." },
-  { category: "Content Creation", title: "Product campaign concept", description: "Sample creative direction for presenting a product across social channels." },
-  { category: "Data Cataloguing", title: "Structured catalogue concept", description: "An illustrative product record with standardised descriptions and attributes." },
-  { category: "AI Products", title: "SocialSell AI product demo", description: "Explore the SocialSell AI product experience and its illustrative retail conversation." },
+  { category: "Website Development", title: "Retail website concept", description: "A demonstration of how a clear, mobile-friendly storefront can present products and guide customer enquiries.", image: "/images/portfolio-website.jpg", imageAlt: "A welcoming independent clothing boutique with curated garments and sage-green detailing." },
+  { category: "AI Automation", title: "Enquiry workflow concept", description: "An illustrative workflow showing how incoming questions can be organised for a team to respond.", image: "/images/portfolio-automation.jpg", imageAlt: "A glowing business workflow illustration connecting documents, people, automation, AI and growth." },
+  { category: "Content Creation", title: "Product campaign concept", description: "Sample creative direction for presenting a product across social channels.", image: "/images/portfolio-content.jpg", imageAlt: "A teal and coral Indian silk saree styled for a refined product campaign." },
+  { category: "Data Cataloguing", title: "Structured catalogue concept", description: "An illustrative product record with standardised descriptions and attributes.", image: "/images/portfolio-catalogue.jpg", imageAlt: "An overhead arrangement of textile samples and accessories beside a digital product catalogue." },
+];
+
+const productCapabilities = [
+  { number: "01", icon: Camera, title: "AI Catalogue Manager", text: "Turn product photographs into structured digital catalogues with AI-assisted product information." },
+  { number: "02", icon: MessagesSquare, title: "AI Sales Assistant", text: "Help customers discover products, find relevant catalogue items and get answers to common enquiries." },
+  { number: "03", icon: Workflow, title: "Social Commerce Management", text: "Bring product information, customer conversations and order workflows into a more organised selling experience across supported social channels." },
+  { number: "04", icon: ShieldCheck, title: "COD & RTO Protection", text: "Support customer verification and order-risk workflows to help teams make more informed decisions before dispatch." },
 ];
 
 const configuredFormId = import.meta.env.VITE_FORMSPREE_FORM_ID?.trim() ?? "";
@@ -83,6 +100,7 @@ const FORMSPREE_FORM_ID = /^(your_form_id|\[.+\])$/i.test(configuredFormId) ? ""
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [demoPrompt, setDemoPrompt] = useState("Hi, do you have this kurti in blue?");
   const [demoReply, setDemoReply] = useState("Yes! Let me help you find the available blue options.");
@@ -102,7 +120,7 @@ function HomePage() {
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
     }), { threshold: 0.12 });
-    document.querySelectorAll(".intro, .solutions-heading, .service-card, .product-layout, .product-capabilities article, .why-heading, .why-grid article, .vision-content, .contact-copy, .form-wrap, .portfolio-card, .problem-card").forEach((element) => {
+    document.querySelectorAll(".intro, .solutions-heading, .service-card, .product-layout, .product-capabilities article, .why-heading, .why-grid article, .vision-content, .contact-copy, .form-wrap, .portfolio-card, .problems-heading, .problem-card").forEach((element) => {
       element.classList.add("reveal");
       observer.observe(element);
     });
@@ -129,6 +147,7 @@ function HomePage() {
 
   function closeMenu() {
     setMenuOpen(false);
+    setSolutionsOpen(false);
   }
 
   return (
@@ -141,7 +160,7 @@ function HomePage() {
           onClick={closeMenu}
         >
           <span className="brand-name">
-            STARK <i>&</i> SAGE<small>AI SOLUTIONS</small>
+            STARK <i>&</i> SAGE<small>SOLUTIONS</small>
           </span>
         </a>
         <button
@@ -156,18 +175,30 @@ function HomePage() {
           className={menuOpen ? "nav open" : "nav"}
           aria-label="Main navigation"
         >
-          <a className="nav-link" href="#home" onClick={closeMenu}>Home</a>
-            <a className={`nav-link ${activeSection === "about" ? "active" : ""}`} aria-current={activeSection === "about" ? "location" : undefined} href="#about" onClick={closeMenu}>
-            About Us
+          <a className="nav-link nav-icon-link" href="#home" onClick={closeMenu}><House className="nav-item-icon" aria-hidden="true" />Home</a>
+            <a className={`nav-link nav-icon-link ${activeSection === "about" ? "active" : ""}`} aria-current={activeSection === "about" ? "location" : undefined} href="#about" onClick={closeMenu}>
+            <Info className="nav-item-icon" aria-hidden="true" />About Us
           </a>
-          <a className={`nav-link ${activeSection === "solutions" ? "active" : ""}`} aria-current={activeSection === "solutions" ? "location" : undefined} href="#solutions" onClick={closeMenu}>
-            Solutions
-          </a>
-          <a className={`nav-link nav-product-link ${activeSection === "products" ? "active" : ""}`} aria-current={activeSection === "products" ? "location" : undefined} href="/socialsell-ai" onClick={closeMenu}>
-            SocialSell AI
+          <div className={`nav-dropdown ${solutionsOpen ? "is-open" : ""}`} onKeyDown={(event) => { if (event.key === "Escape") { setSolutionsOpen(false); } }}>
+            <button
+              className={`nav-link nav-dropdown-toggle ${activeSection === "solutions" ? "active" : ""}`}
+              type="button"
+              aria-expanded={solutionsOpen}
+              aria-controls="solutions-menu"
+              onClick={() => setSolutionsOpen((open) => !open)}
+            >
+              <PanelsTopLeft className="nav-item-icon" aria-hidden="true" />Solutions <ChevronDown className="nav-chevron" size={14} aria-hidden="true" />
+            </button>
+            {solutionsOpen && <div className="solutions-menu" id="solutions-menu">
+              <a href="#solutions" onClick={closeMenu}>All Solutions</a>
+              {services.map((service) => <a key={service.id} href={`#${service.id}`} onClick={closeMenu}>{service.title}</a>)}
+            </div>}
+          </div>
+          <a className={`nav-link nav-icon-link nav-product-link ${activeSection === "products" ? "active" : ""}`} aria-current={activeSection === "products" ? "location" : undefined} href="/socialsell-ai" onClick={closeMenu}>
+            <ShoppingBag className="nav-item-icon" aria-hidden="true" />SocialSell AI
           </a>
           <a className={`nav-cta ${activeSection === "contact" ? "active" : ""}`} aria-current={activeSection === "contact" ? "location" : undefined} href="#contact" onClick={closeMenu}>
-            Contact <ArrowUpRight size={15} aria-hidden="true" />
+            <Mail className="nav-item-icon" aria-hidden="true" />Contact <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </nav>
       </header>
@@ -176,7 +207,7 @@ function HomePage() {
         <section className="hero" id="home">
           <div className="hero-copy">
             <div className="eyebrow">
-              <span className="eyebrow-line" /> STARK & SAGE AI SOLUTIONS
+              <span className="eyebrow-line" /> STARK & SAGE SOLUTIONS
             </div>
             <h1>
               Building Smarter<br />
@@ -200,29 +231,35 @@ function HomePage() {
             </div>
           </div>
           <div className="hero-art" aria-label="Explore our areas of focus">
-            <div className="art-orbit orbit-one" />
-            <div className="art-orbit orbit-two" />
-            <div className="art-orbit orbit-three" />
-            <div className="art-core">
-              <Sparkles size={34} strokeWidth={1.15} aria-hidden="true" />
-              <span>{heroFocus}</span>
+            <div className="hero-graphic">
+              <div className="art-orbit orbit-one" />
+              <div className="art-orbit orbit-two" />
+              <div className="art-orbit orbit-three" />
+              <svg className="hero-flow" viewBox="0 0 800 380" preserveAspectRatio="none" aria-hidden="true">
+                <path className="flow-path flow-path-one" d="M175 74 C245 88 320 135 400 190" />
+                <path className="flow-path flow-path-two" d="M685 156 C600 150 505 168 400 190" />
+                <path className="flow-path flow-path-three" d="M270 280 C315 250 355 215 400 190" />
+                <circle className="flow-dot" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M175 74 C245 88 320 135 400 190" /></circle>
+                <circle className="flow-dot flow-dot-two" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M685 156 C600 150 505 168 400 190" /></circle>
+                <circle className="flow-dot flow-dot-three" r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M270 280 C315 250 355 215 400 190" /></circle>
+              </svg>
+              <span className="flow-hub" aria-hidden="true" />
+              <div className="art-node node-a">
+                <BrainCircuit size={17} aria-hidden="true" />
+              </div>
+              <div className="art-node node-b">
+                <Workflow size={16} aria-hidden="true" />
+              </div>
+              <div className="art-node node-c">
+                <MessagesSquare size={16} aria-hidden="true" />
+              </div>
+              <div className="hero-focuses" aria-label="Choose a focus">
+                {["Smarter workflows", "AI that works for people", "Better conversations"].map((focus) => <button className={heroFocus === focus ? "active" : ""} key={focus} onClick={() => setHeroFocus(focus)} aria-pressed={heroFocus === focus}>{focus}</button>)}
+              </div>
+              <span className="art-caption">
+                TECHNOLOGY WITH PURPOSE <i>✳</i>
+              </span>
             </div>
-            <div className="art-node node-a">
-              <BrainCircuit size={17} aria-hidden="true" />
-            </div>
-            <div className="art-node node-b">
-              <Workflow size={16} aria-hidden="true" />
-            </div>
-            <div className="art-node node-c">
-              <MessagesSquare size={16} aria-hidden="true" />
-            </div>
-            <div className="hero-focuses" aria-label="Choose a focus">
-              {["AI that works for people", "Smarter workflows", "Better conversations"].map((focus) => <button className={heroFocus === focus ? "active" : ""} key={focus} onClick={() => setHeroFocus(focus)} aria-pressed={heroFocus === focus}>{focus}</button>)}
-            </div>
-            <span className="art-caption">
-              TECHNOLOGY WITH PURPOSE <i>✳</i>
-            </span>
-            <span className="art-index">01 / 03</span>
           </div>
           <a className="scroll-cue" href="#about">
             <span>SCROLL TO EXPLORE</span>
@@ -232,20 +269,16 @@ function HomePage() {
 
         <section className="intro section-wrap" id="about">
           <div className="section-label">
-            <span>01</span> / ABOUT US
+            ABOUT US
           </div>
           <div className="intro-content">
             <h2>
               Technology with Purpose. <em>Innovation with Impact.</em>
             </h2>
             <div className="intro-copy">
-              <p>Stark & Sage AI Solutions is focused on making technology more practical and accessible for businesses.</p>
+              <p>Stark & Sage Solutions is focused on making technology more practical and accessible for businesses.</p>
               <p>We combine website development, creative content, artificial intelligence and intelligent automation to help businesses solve everyday challenges and discover new opportunities.</p>
               <p>Our approach is simple: understand the problem, build the right solution and create meaningful impact.</p>
-              <div className="team-intro-card">
-                <div className="team-photo-placeholder" aria-hidden="true">S&amp;S</div>
-                <div><span>THE PEOPLE BEHIND THE WORK</span><p>Founder introductions and team portraits</p></div>
-              </div>
             </div>
           </div>
         </section>
@@ -255,7 +288,7 @@ function HomePage() {
             <div className="solutions-heading">
               <div>
                 <div className="section-label light-label">
-                  <span>02</span> / WHAT WE DO
+                  WHAT WE DO
                 </div>
                 <h2>
                   Practical technology.
@@ -269,8 +302,8 @@ function HomePage() {
               </p>
             </div>
             <div className="service-list">
-              {services.map(({ icon: Icon, number, title, serviceValue, headline, text, items, targetAudience, cta }) => (
-                <article className="service-card" key={number}>
+              {services.map(({ id, icon: Icon, number, title, serviceValue, headline, text, items, targetAudience, cta }) => (
+                <article className="service-card" id={id} key={number}>
                   <span className="service-number">{number}</span>
                   <div className="service-icon">
                     <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
@@ -287,7 +320,7 @@ function HomePage() {
             <div className="solutions-note">
               <span className="note-star">✳</span>
               <span>
-                Continuous innovation, grounded in real-world problems.
+                Start with the task. Build what helps.
               </span>
               <a href="#contact">
                 Tell Us Your Business Challenge <ArrowRight size={15} aria-hidden="true" />
@@ -298,7 +331,7 @@ function HomePage() {
 
         <section className="product section-wrap" id="products">
           <div className="section-label">
-            <span>03</span> / OUR FLAGSHIP PRODUCT
+            OUR FLAGSHIP PRODUCT
           </div>
           <div className="product-layout">
             <div className="product-copy">
@@ -309,13 +342,13 @@ function HomePage() {
                 Turn Social Media Conversations <em>into Sales.</em>
               </h2>
               <p className="product-lead">
-                Your products. Your customers. One smarter way to sell.
+                Product details and customer conversations, in one workflow.
               </p>
               <p>
                 Selling through Instagram and WhatsApp can mean searching for product details, answering repeat questions and manually noting orders. SocialSell AI is designed to bring product catalogues, customer conversations and order workflows into a more organised experience.
               </p>
               <a className="button button-outline" href="/socialsell-ai">
-                Discover SocialSell AI <ArrowUpRight size={16} aria-hidden="true" />
+                Explore SocialSell AI <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a className="text-link product-demo-cta" href="#contact" onClick={() => setSelectedService("SocialSell AI")}>
                 Request a Demo <ArrowRight size={15} aria-hidden="true" />
@@ -359,34 +392,13 @@ function HomePage() {
             </div>
           </div>
           <div className="product-capabilities">
-            <article>
-              <span>01</span>
-              <h3>AI Catalogue Manager</h3>
-              <p>
-                Turn product photographs into structured digital catalogues
-                with AI-assisted product information.
-              </p>
-            </article>
-            <article>
-              <span>02</span>
-              <h3>AI Sales Assistant</h3>
-              <p>
-                Help customers discover products, find relevant catalogue items
-                and get answers to common enquiries.
-              </p>
-            </article>
-            <article>
-              <span>03</span>
-              <h3>Social Commerce Management</h3>
-              <p>
-                Bring product information, customer conversations and order workflows into a more organised selling experience across supported social channels.
-              </p>
-            </article>
-            <article>
-              <span>04</span>
-              <h3>COD &amp; RTO Protection</h3>
-              <p>Support customer verification and order-risk workflows to help teams make more informed decisions before dispatch.</p>
-            </article>
+            {productCapabilities.map(({ number, icon: Icon, title, text }) => (
+              <article key={number}>
+                <div className="capability-card-top"><span>{number}</span><div className="capability-icon"><Icon size={20} strokeWidth={1.6} aria-hidden="true" /></div></div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
           </div>
           <div className="product-audience">
             <div className="audience-title">
@@ -406,7 +418,7 @@ function HomePage() {
         </section>
 
         <section className="problems section-wrap" id="business-problems">
-          <div className="section-label"><span>04</span> / EVERYDAY CHALLENGES</div>
+          <div className="section-label">EVERYDAY CHALLENGES</div>
           <div className="problems-heading">
             <h2>Technology Should Solve <em>Real Business Problems.</em></h2>
             <p>We help turn these everyday challenges into practical technology solutions.</p>
@@ -414,7 +426,10 @@ function HomePage() {
           <div className="problem-grid">
             {businessProblems.map((problem, index) => (
               <article className="problem-card" key={problem}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div className="problem-card-top">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span className="problem-card-mark" aria-hidden="true"><ArrowUpRight size={15} /></span>
+                </div>
                 <p>{problem}</p>
               </article>
             ))}
@@ -423,7 +438,7 @@ function HomePage() {
         </section>
 
         <section className="portfolio section-wrap" id="portfolio">
-          <div className="section-label"><span>05</span> / PORTFOLIO &amp; DEMONSTRATIONS</div>
+          <div className="section-label">PORTFOLIO &amp; DEMONSTRATIONS</div>
           <div className="portfolio-heading">
             <h2>Ideas, prototypes and <em>product demonstrations.</em></h2>
             <p>These illustrative concepts show the kinds of challenges we can explore together. They are demonstrations, not client case studies.</p>
@@ -431,12 +446,11 @@ function HomePage() {
           <div className="portfolio-grid">
             {portfolioDemos.map((item) => (
               <article className="portfolio-card" key={item.category}>
-                <div className="portfolio-art" aria-hidden="true"><span>{item.category.split(" ").map((word) => word[0]).join("").slice(0, 3)}</span><i /></div>
+                <div className="portfolio-art"><img src={item.image} alt={item.imageAlt} width="1000" height="750" loading="lazy" decoding="async" /></div>
                 <span className="portfolio-category">{item.category}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <span className="portfolio-status">ILLUSTRATIVE DEMONSTRATION</span>
-                {item.category === "AI Products" && <a href="/socialsell-ai">Explore SocialSell AI <ArrowUpRight size={14} aria-hidden="true" /></a>}
               </article>
             ))}
           </div>
@@ -444,7 +458,7 @@ function HomePage() {
 
         <section className="why-us section-wrap" id="why-us">
           <div className="section-label">
-              <span>06</span> / WHY STARK & SAGE
+            WHY STARK &amp; SAGE
           </div>
           <div className="why-heading">
             <h2>
@@ -490,18 +504,21 @@ function HomePage() {
         <section className="vision" id="vision">
           <div className="vision-inner section-wrap">
             <div className="section-label light-label">
-                <span>07</span> / OUR VISION
+              OUR VISION
             </div>
             <div className="vision-content">
-              <h2>
-                Making intelligent technology accessible to <em>every business.</em>
-              </h2>
-              <p>
-                We envision a future where businesses of every size can benefit
-                from intelligent technology. Our mission is to build accessible,
-                scalable and meaningful AI-powered solutions that simplify work,
-                improve experiences and create opportunities for growth.
-              </p>
+              <div className="vision-copy">
+                <h2>Intelligent technology for <em>every business.</em></h2>
+                <p>We envision a future where businesses of every size can benefit from intelligent technology. Our mission is to build accessible, scalable solutions that simplify work, improve experiences and create opportunities for growth.</p>
+              </div>
+              <div className="vision-visual" role="img" aria-label="Our vision: simpler work, better experiences and new opportunities for every business.">
+                <div className="vision-orbit vision-orbit-one" />
+                <div className="vision-orbit vision-orbit-two" />
+                <div className="vision-core"><Sparkles size={24} aria-hidden="true" /><span>Technology<br />with purpose</span></div>
+                <span className="vision-pill vision-pill-one">Simpler work</span>
+                <span className="vision-pill vision-pill-two">Better experiences</span>
+                <span className="vision-pill vision-pill-three">New opportunities</span>
+              </div>
             </div>
           </div>
         </section>
@@ -510,7 +527,7 @@ function HomePage() {
           <div className="contact-inner section-wrap">
             <div className="contact-copy">
               <div className="section-label light-label">
-                <span>08</span> / CONTACT US
+                CONTACT US
               </div>
               <h2>
                 Let’s build something <em>intelligent together.</em>
@@ -519,7 +536,7 @@ function HomePage() {
                 Whether you need a website, better content, business automation or an AI-powered solution, let’s understand your requirements and explore how we can help.
               </p>
               <div className="contact-detail">
-                <span>STARK & SAGE AI SOLUTIONS</span>
+                <span>STARK & SAGE SOLUTIONS</span>
                 <a href="mailto:info@starkandsage.com">
                   info@starkandsage.com <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
@@ -538,7 +555,6 @@ function HomePage() {
                     <span>LET’S BUILD SOMETHING INTELLIGENT TOGETHER</span>
                     <span>✳</span>
                   </div>
-                  {!FORMSPREE_FORM_ID && <p className="form-setup-note" role="note">Form submissions are not connected yet. Please email us directly; we’ll enable submission after the Formspree form ID is configured.</p>}
                   <label>
                     Full name
                     <input
@@ -604,7 +620,7 @@ function HomePage() {
       <footer className="footer">
         <a className="brand footer-brand" href="#home">
           <span className="brand-name">
-            STARK <i>&</i> SAGE<small>AI SOLUTIONS</small>
+            STARK <i>&</i> SAGE<small>SOLUTIONS</small>
           </span>
         </a>
         <span className="footer-tagline">
@@ -618,7 +634,7 @@ function HomePage() {
           <a href="#contact">Contact Us</a>
         </nav>
         <div className="footer-right">
-          <span>© 2026 STARK & SAGE AI SOLUTIONS. ALL RIGHTS RESERVED.</span>
+          <span>© 2026 STARK & SAGE SOLUTIONS. ALL RIGHTS RESERVED.</span>
           <span>SCALABLE INNOVATION.</span>
         </div>
       </footer>
